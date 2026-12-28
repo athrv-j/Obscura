@@ -45,3 +45,7 @@ desktop.ini
 *.log
 tmp/
 temp/
+
+# Large local design/reference source files (keep UI renders in frontend/public/assets/futura/)
+/futura/
+/laptop.mp4
