@@ -1,0 +1,34 @@
+/* OBSCURA Design System Tokens — Futura-Inspired Architectural Language */
+:root {
+  /* Core Surfaces */
+  --obscura-canvas: #e5e5e5;
+  --obscura-surface: #efefee;
+  --obscura-surface-pure: #ffffff;
+  --obscura-surface-muted: #f4f4f3;
+  --obscura-surface-deep: #dcdcd9;
+
+  /* Ink & Typography */
+  --obscura-ink: #050505;
+  --obscura-ink-soft: #1e1e1e;
+  --obscura-ink-muted: #575755;
+  --obscura-ink-dim: #73736f;
+
+  /* Restrained Orange-Amber Accent */
+  --obscura-accent: #f59e0b;
+  --obscura-accent-deep: #c97b00;
+  --obscura-accent-bright: #ffb51c;
+  --obscura-accent-tint: rgba(255, 168, 0, 0.14);
+
+  /* Semantic Finding Statuses */
+  --obscura-status-confirmed: #9a6000;
+  --obscura-status-unclear: #1e40af;
+  --obscura-status-missing: #912028;
+
+  /* Hairlines & Borders */
+  --obscura-border: rgba(5, 5, 5, 0.12);
+  --obscura-border-strong: rgba(5, 5, 5, 0.22);
+
+  /* Motion */
+  --obscura-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --obscura-ease-shutter: cubic-bezier(0.77, 0, 0.175, 1);
+}

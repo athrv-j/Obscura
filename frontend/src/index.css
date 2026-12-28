@@ -1,0 +1,280 @@
+@import "./styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #e5e5e5;
+    color: #050505;
+    color-scheme: light;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    background-color: #e5e5e5;
+    color: #050505;
+  }
+
+  ::selection {
+    background-color: rgba(255, 176, 0, 0.3);
+    color: #050505;
+  }
+
+  *:focus-visible {
+    outline: 1.5px solid #050505;
+    outline-offset: 2px;
+  }
+}
+
+.hairline {
+  border-color: rgba(5, 5, 5, 0.12);
+}
+
+.hairline-strong {
+  border-color: rgba(5, 5, 5, 0.22);
+}
+
+.hairline-gold {
+  border-color: rgba(217, 138, 0, 0.55);
+}
+
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Signature horizontal amber-to-white gradient pill matching Futura's OPEN APP button */
+.btn-amber {
+  background: linear-gradient(96deg, #ff9d00 0%, #ffb51c 48%, #ffe1a0 78%, #ffffff 100%);
+  color: #050505;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.25s ease;
+}
+
+.btn-amber:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 28px -10px rgba(255, 165, 0, 0.55);
+  filter: saturate(1.06);
+}
+
+.btn-amber:active {
+  transform: translateY(0);
+}
+
+@keyframes futuraLetterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(0.12em) scale(0.68);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-0.02em) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes futuraHeroSettle {
+  0% {
+    opacity: 0;
+    transform: scale(1.09) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes futuraShutterSlide {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(101%);
+  }
+}
+
+@keyframes futuraKnotMotion {
+  0% {
+    transform: perspective(1200px) translate3d(-10px, 0px, 0px) rotate(-5deg) rotateY(-12deg) rotateX(4deg) scale(1);
+  }
+  25% {
+    transform: perspective(1200px) translate3d(8px, -16px, 0px) rotate(3deg) rotateY(8deg) rotateX(-5deg) scale(1.03);
+  }
+  50% {
+    transform: perspective(1200px) translate3d(12px, -4px, 0px) rotate(6deg) rotateY(14deg) rotateX(5deg) scale(1.015);
+  }
+  75% {
+    transform: perspective(1200px) translate3d(-6px, -18px, 0px) rotate(-3deg) rotateY(-8deg) rotateX(-4deg) scale(1.035);
+  }
+  100% {
+    transform: perspective(1200px) translate3d(-10px, 0px, 0px) rotate(-5deg) rotateY(-12deg) rotateX(4deg) scale(1);
+  }
+}
+
+@keyframes futuraRingSpin {
+  0% {
+    transform: perspective(1200px) rotate(0deg) rotateX(6deg) scale(1);
+  }
+  50% {
+    transform: perspective(1200px) rotate(180deg) rotateX(-6deg) scale(1.035);
+  }
+  100% {
+    transform: perspective(1200px) rotate(360deg) rotateX(6deg) scale(1);
+  }
+}
+
+@keyframes futuraBandDrift {
+  0%, 100% {
+    transform: perspective(1200px) translate3d(-18px, -6px, 0px) rotateY(-7deg) scale(1.02);
+  }
+  50% {
+    transform: perspective(1200px) translate3d(18px, 8px, 0px) rotateY(7deg) scale(1.05);
+  }
+}
+
+@keyframes futuraGlowPulse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-14px, 18px, 0) scale(1.18);
+    opacity: 1;
+  }
+}
+
+@keyframes futuraLedWave {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes futuraCardRise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes futuraFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+.animate-letter-in {
+  display: inline-block;
+  animation: futuraLetterIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-settle {
+  animation: futuraHeroSettle 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shutter-slide {
+  animation: futuraShutterSlide 0.9s cubic-bezier(0.77, 0, 0.175, 1) 0.12s forwards;
+}
+
+.animate-knot-motion {
+  will-change: transform;
+  animation: futuraKnotMotion 8.5s ease-in-out infinite;
+}
+
+.animate-ring-spin {
+  will-change: transform;
+  animation: futuraRingSpin 16s linear infinite;
+}
+
+.animate-band-drift {
+  will-change: transform;
+  animation: futuraBandDrift 7s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  will-change: transform, opacity;
+  animation: futuraGlowPulse 5.2s ease-in-out infinite;
+}
+
+.animate-led-wave {
+  animation: futuraLedWave 2.4s ease-in-out infinite;
+}
+
+.animate-futura-float {
+  animation: futuraFloat 6s ease-in-out infinite;
+}
+
+.animate-card-rise {
+  animation: futuraCardRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+/* Signature amber-button subtle shimmer sweep (do not override absolute/fixed positioning) */
+.btn-amber {
+  overflow: hidden;
+}
+
+.btn-amber::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.52) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  animation: futuraSheen 4.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes futuraSheen {
+  0%, 55% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-letter-in,
+  .animate-hero-settle,
+  .animate-shutter-slide,
+  .animate-knot-motion,
+  .animate-ring-spin,
+  .animate-band-drift,
+  .animate-glow-pulse,
+  .animate-led-wave,
+  .animate-futura-float,
+  .animate-card-rise,
+  .btn-amber::after {
+    animation: none !important;
+  }
+  .animate-shutter-slide {
+    display: none;
+  }
+}
